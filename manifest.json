@@ -1,0 +1,8 @@
+{
+  "name": "Icon Plex 超级图标库",
+  "id": "1509169092358123456",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"]
+}
