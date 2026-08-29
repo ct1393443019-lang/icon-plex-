@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icon Plex 超级图标库介绍</title>
+    <style>
+      :root {
+        color: #121316;
+        background: #f4f6fb;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei",
+          Arial, sans-serif;
+        --ink: #121316;
+        --muted: #69707d;
+        --hairline: rgba(18, 19, 22, 0.1);
+        --surface: rgba(255, 255, 255, 0.82);
+        --blue: #0a84ff;
+        --shadow: 0 34px 90px rgba(31, 45, 72, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-snap-type: y mandatory;
+      }
+
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(circle at 12% 6%, rgba(10, 132, 255, 0.13), transparent 32%),
+          radial-gradient(circle at 90% 16%, rgba(52, 199, 89, 0.1), transparent 28%),
+          linear-gradient(180deg, #fbfcff 0%, #f2f5fa 42%, #edf1f7 100%);
+      }
+
+      .slide {
+        position: relative;
+        display: grid;
+        min-height: 100vh;
+        padding: 56px 7vw;
+        place-items: center;
+        scroll-snap-align: start;
+      }
+
+      .slide::after {
+        position: absolute;
+        right: 34px;
+        bottom: 24px;
+        color: rgba(18, 19, 22, 0.34);
+        content: attr(data-page);
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .inner {
+        width: min(1180px, 100%);
+      }
+
+      .hero {
+        align-items: end;
+        padding-top: 46px;
+      }
+
+      .hero .inner {
+        display: grid;
+        gap: 34px;
+      }
+
+      .hero-copy {
+        display: grid;
+        max-width: 980px;
+        gap: 20px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #2468b8;
+        font-size: 15px;
+        font-weight: 760;
+      }
+
+      .eyebrow::before {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--blue);
+        box-shadow: 0 0 0 6px rgba(10, 132, 255, 0.12);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(56px, 8vw, 110px);
+        font-weight: 850;
+        line-height: 0.94;
+      }
+
+      h2 {
+        max-width: 870px;
+        font-size: clamp(40px, 5.5vw, 76px);
+        font-weight: 840;
+        line-height: 1.03;
+      }
+
+      h3 {
+        font-size: 22px;
+        font-weight: 780;
+        line-height: 1.18;
+      }
+
+      .lead {
+        max-width: 740px;
+        color: var(--muted);
+        font-size: 22px;
+        line-height: 1.58;
+      }
+
+      .hero-image,
+      .photo-frame {
+        overflow: hidden;
+        border: 1px solid rgba(18, 19, 22, 0.08);
+        border-radius: 30px;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-image img,
+      .photo-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .two-up {
+        display: grid;
+        align-items: center;
+        gap: 56px;
+        grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1.08fr);
+      }
+
+      .three-up,
+      .library-wall {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .three-up {
+        margin-top: 42px;
+      }
+
+      .panel {
+        border: 1px solid var(--hairline);
+        border-radius: 26px;
+        background: var(--surface);
+        box-shadow:
+          0 22px 60px rgba(31, 45, 72, 0.11),
+          inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(18px);
+      }
+
+      .feature {
+        min-height: 238px;
+        padding: 30px;
+      }
+
+      .feature p {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.58;
+      }
+
+      .feature-icon {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        margin-bottom: 24px;
+        place-items: center;
+        border-radius: 16px;
+        background: #111113;
+        color: #fff;
+      }
+
+      .feature-icon svg {
+        width: 27px;
+        height: 27px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+      }
+
+      .metric-strip {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .metric,
+      .library,
+      .query,
+      .style-card,
+      .brand,
+      .step {
+        background: #fff;
+        box-shadow: 0 18px 48px rgba(31, 45, 72, 0.09);
+      }
+
+      .metric {
+        padding: 28px;
+        border-radius: 24px;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 42px;
+        font-weight: 840;
+        line-height: 1;
+      }
+
+      .metric span,
+      .library span,
+      .query span,
+      .style-card p {
+        color: var(--muted);
+      }
+
+      .metric span {
+        display: block;
+        margin-top: 12px;
+        font-size: 15px;
+      }
+
+      .library-wall {
+        margin-top: 28px;
+      }
+
+      .library {
+        display: grid;
+        min-height: 92px;
+        align-content: center;
+        gap: 8px;
+        padding: 20px;
+        border-radius: 24px;
+      }
+
+      .library strong {
+        font-size: 21px;
+      }
+
+      .library span {
+        font-size: 14px;
+      }
+
+      .search-visual {
+        display: grid;
+        gap: 16px;
+      }
+
+      .query {
+        display: grid;
+        min-height: 96px;
+        align-content: center;
+        gap: 8px;
+        padding: 22px 26px;
+        border-radius: 24px;
+      }
+
+      .query strong {
+        font-size: 26px;
+        font-weight: 820;
+      }
+
+      .query span {
+        font-size: 16px;
+      }
+
+      .style-board {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .style-card {
+        display: grid;
+        min-height: 360px;
+        align-content: center;
+        justify-items: center;
+        gap: 22px;
+        padding: 32px;
+        border-radius: 30px;
+        text-align: center;
+      }
+
+      .style-card svg {
+        width: 118px;
+        height: 118px;
+      }
+
+      .style-card p {
+        max-width: 320px;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .brand-board {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .brand {
+        display: grid;
+        min-height: 132px;
+        place-items: center;
+        border-radius: 28px;
+      }
+
+      .brand svg {
+        width: 54px;
+        height: 54px;
+      }
+
+      .steps {
+        display: grid;
+        gap: 16px;
+      }
+
+      .step {
+        position: relative;
+        min-height: 76px;
+        padding: 22px 24px 22px 76px;
+        border-radius: 22px;
+        color: #2f3440;
+        font-size: 18px;
+        line-height: 1.45;
+      }
+
+      .step::before {
+        position: absolute;
+        left: 24px;
+        top: 21px;
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 999px;
+        background: #111113;
+        color: #fff;
+        content: attr(data-step);
+        font-size: 14px;
+        font-weight: 820;
+      }
+
+      .closing {
+        display: grid;
+        min-height: 68vh;
+        align-content: center;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .closing .lead {
+        margin-top: 24px;
+      }
+
+      .url {
+        margin-top: 34px;
+        border: 1px solid rgba(10, 132, 255, 0.18);
+        border-radius: 999px;
+        padding: 14px 22px;
+        background: rgba(255, 255, 255, 0.74);
+        color: #1f5fa8;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      @media (max-width: 920px) {
+        html {
+          scroll-snap-type: none;
+        }
+
+        .slide {
+          padding: 42px 22px;
+        }
+
+        .two-up,
+        .three-up,
+        .metric-strip,
+        .library-wall,
+        .style-board,
+        .brand-board {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 54px;
+        }
+
+        .lead {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="slide hero" data-page="01">
+        <div class="inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Figma Plugin / Icon Library</p>
+            <h1>Icon Plex 超级图标库</h1>
+            <p class="lead">一个面向中文设计师的 Figma 图标入口：聚合 23,000+ 开源图标，支持中文语义搜索、品牌彩色分类、线型与面型切换。</p>
+          </div>
+          <div class="hero-image">
+            <img src="assets/icon-plex-hero.png" alt="Icon Plex 插件首页大图" />
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-page="02">
+        <div class="inner">
+          <p class="eyebrow">Design Problem</p>
+          <h2>找图标这件小事，正在偷走设计师大量时间。</h2>
+          <div class="three-up">
+            <article class="feature panel">
+              <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></div>
+              <h3>图库分散</h3>
+              <p>不同开源库分散在不同网站、插件和组件包里，设计时需要反复切换。</p>
+            </article>
+            <article class="feature panel">
+              <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M11 5h9M4 5h3M4 12h9M17 12h3M4 19h5M13 19h7"></path></svg></div>
+              <h3>命名不统一</h3>
+              <p>同一个概念可能叫 account、user、profile、member，搜索命中很不稳定。</p>
+            </article>
+            <article class="feature panel">
+              <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M7 16h10"></path></svg></div>
+              <h3>中文场景弱</h3>
+              <p>输入“风控、审批、库存、会员等级”时，传统英文图库很难直接理解。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-page="03">
+        <div class="inner two-up">
+          <div>
+            <p class="eyebrow">Real Product UI</p>
+            <h2>一个窗口，完成搜索、浏览、筛选和样式调整。</h2>
+            <p class="lead">左侧浏览图标和图库，右侧固定设置尺寸、颜色、线型/面型；图标区域独立滚动，常用操作保持稳定。</p>
+          </div>
+          <div class="photo-frame">
+            <img src="assets/icon-plex-ui-real.png" alt="Icon Plex 插件真实界面截图" />
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-page="04">
+        <div class="inner">
+          <p class="eyebrow">Library Coverage</p>
+          <h2>一次聚合，多套主流开源图标库。</h2>
+          <div class="metric-strip" style="margin-top: 36px">
+            <div class="metric"><strong>23k+</strong><span>当前可浏览图标</span></div>
+            <div class="metric"><strong>15</strong><span>主流开源图库</span></div>
+            <div class="metric"><strong>8</strong><span>单行图标浏览密度</span></div>
+            <div class="metric"><strong>1</strong><span>统一 Figma 插件入口</span></div>
+          </div>
+          <div class="library-wall">
+            <div class="library"><strong>Lucide / Tabler</strong><span>清爽线型图标</span></div>
+            <div class="library"><strong>Remix / Phosphor</strong><span>丰富通用场景</span></div>
+            <div class="library"><strong>Material / MingCute</strong><span>移动端与系统图标</span></div>
+            <div class="library"><strong>IconPark / TDesign</strong><span>国内设计体系友好</span></div>
+            <div class="library"><strong>AntD / Semi / Arco</strong><span>中后台产品常用</span></div>
+            <div class="library"><strong>Hugeicons / Iconoir</strong><span>补充更多风格选择</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-page="05">
+        <div class="inner two-up">
+          <div>
+            <p class="eyebrow">Chinese Semantic Search</p>
+            <h2>中文设计师可以直接搜业务词。</h2>
+            <p class="lead">搜索不再只依赖英文图标名，而是补充中文业务语义包，覆盖产品设计里高频出现的功能与场景。</p>
+          </div>
+          <div class="search-visual">
+            <div class="query"><strong>电量</strong><span>匹配 battery、charging、power、plug 等图标</span></div>
+            <div class="query"><strong>风控</strong><span>匹配 shield、alert、security、risk 等图标</span></div>
+            <div class="query"><strong>客服工单</strong><span>匹配 support、ticket、message、headphones 等图标</span></div>
+            <div class="query"><strong>会员等级</strong><span>匹配 medal、award、badge、rank、trophy 等图标</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-page="06">
+        <div class="inner">
+          <p class="eyebrow">Style System</p>
+          <h2>线型与面型切换，尽量尊重官方图标表达。</h2>
+          <div class="style-board" style="margin-top: 38px">
+            <div class="style-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s7-4.2 7-11V5l-7-3-7 3v5c0 6.8 7 11 7 11z" fill="none" stroke="#111113" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+                <path d="M9 12l2 2 4-5" fill="none" stroke="#111113" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+              </svg>
+              <h3>线型</h3>
+              <p>适合工具栏、后台系统、表单和信息密度高的界面。</p>
+            </div>
+            <div class="style-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s7-4.2 7-11V5l-7-3-7 3v5c0 6.8 7 11 7 11z" fill="#0a84ff"></path>
+                <path d="M9 12l2 2 4-5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path>
+              </svg>
+              <h3>面型</h3>
+              <p>优先使用官方 filled 版本；没有官方面型时保留线型，避免粗暴填充。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-page="07">
+        <div class="inner two-up">
+          <div>
+            <p class="eyebrow">Brand / Color Icons</p>
+            <h2>品牌与彩色图标单独成类，浏览更快。</h2>
+            <p class="lead">微信、支付宝、YouTube、Chrome、Figma、GitHub、Bilibili 等品牌图标集中展示；切换到面型时，已知品牌会尽量恢复品牌主色。</p>
+          </div>
+          <div class="brand-board">
+            <div class="brand"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#07c160"></circle><path d="M8 11h.01M13 11h.01M7 15l-2 2 .7-2.7A6 6 0 1 1 7 15z" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></div>
+            <div class="brand"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#1677ff"></circle><path d="M8 13h8M12 7v10" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.8"></path></svg></div>
+            <div class="brand"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4" fill="#ff0000"></rect><path d="M10 9.5v5l5-2.5z" fill="#fff"></path></svg></div>
+            <div class="brand"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#4285f4"></circle><path d="M12 12h8a8 8 0 1 1-2.3-5.6" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.8"></path></svg></div>
+            <div class="brand"><svg viewBox="0 0 24 24"><path d="M8 3h4v6H8a3 3 0 0 1 0-6z" fill="#f24e1e"></path><path d="M12 3h4a3 3 0 0 1 0 6h-4z" fill="#ff7262"></path><path d="M8 9h4v6H8a3 3 0 0 1 0-6z" fill="#a259ff"></path><path d="M12 9h3a3 3 0 1 1-3 3z" fill="#1abcfe"></path><path d="M8 15h4v3a3 3 0 1 1-3-3z" fill="#0acf83"></path></svg></div>
+            <div class="brand"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#181717"></circle><path d="M9 18c-4 1-4-2-5-2.5m12 4v-3a3 3 0 0 0-.8-2.1c2.5-.3 5-1.2 5-5A4 4 0 0 0 19 6.5 4 4 0 0 0 18.8 4s-1-.3-3 1a10 10 0 0 0-5.6 0C8.2 3.7 7.2 4 7.2 4A4 4 0 0 0 7 6.5a4 4 0 0 0-1.2 2.9c0 3.8 2.5 4.7 5 5A3 3 0 0 0 10 16.5v3" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"></path></svg></div>
+            <div class="brand"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#00a1d6"></circle><path d="M8 9h8v7H8zM9 6l2 2M15 6l-2 2" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></div>
+            <div class="brand"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ff5000"></circle><path d="M7 9h10M9 9v7M15 9v7M8 16h8" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.5"></path></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-page="08">
+        <div class="inner two-up">
+          <div>
+            <p class="eyebrow">Distribution</p>
+            <h2>一个 zip 包，发给别人就能安装。</h2>
+            <p class="lead">分发包包含 Figma 需要的 manifest、dist 构建产物和纯文本安装教程。普通用户不需要安装 Node，也不需要理解源码。</p>
+          </div>
+          <div class="steps">
+            <div class="step" data-step="1">解压 Icon-Plex-Figma-Plugin.zip</div>
+            <div class="step" data-step="2">打开 Figma 桌面版</div>
+            <div class="step" data-step="3">进入 Plugins -> Development</div>
+            <div class="step" data-step="4">选择 Import plugin from manifest...</div>
+            <div class="step" data-step="5">选中 manifest.json 并运行 Icon Plex</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-page="09">
+        <div class="inner closing">
+          <p class="eyebrow">Open Source</p>
+          <h2>让图标选择回到设计本身。</h2>
+          <p class="lead">Icon Plex 已开源，后续可以继续扩展图库、语义包、授权分发和更细的行业场景分类。</p>
+          <div class="url">github.com/ct1393443019-lang/icon-plex-</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
